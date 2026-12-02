@@ -40,6 +40,28 @@ If the LCD stays blank, change `LCD_I2C_ADDR` from `0x27` to `0x3F`.
 | Fill button | Clock | Start filling |
 | Knob | Any | Fill height (saved after it stays still for 3 s) |
 
+## UART commands
+Serial Monitor at **9600 baud**, line ending **Newline**. A bad command changes nothing and returns `ERR ...`.
+
+| Command | Description |
+|---|---|
+| `HELP` | List the commands |
+| `STATUS` | State, time, alarm, fill settings, level, fault and loop timing |
+| `TIME HH:MM[:SS]` | Set the clock |
+| `ALARM HH:MM` | Set and enable the alarm |
+| `ALARM OFF` | Disable the alarm |
+| `FILL` | Start filling (only from the clock state) |
+| `STOP` | Stop the current action and return to the clock |
+| `HEIGHT mm` | Fill height, 20..120 mm |
+| `CAL` | Measure the base distance - run with **no cup** under the sensor |
+| `RESET` | Clear a fault |
+
+### Sync the clock from the PC
+Close the Serial Monitor first, then in PowerShell:
+```
+.\tools\sync_time.ps1 -Port COM3
+```
+
 ## Build and upload
 Arduino IDE or Arduino CLI, board **Arduino Uno**, libraries **Servo** and **LiquidCrystal I2C**.
 ```
